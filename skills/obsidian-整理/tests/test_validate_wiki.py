@@ -98,6 +98,27 @@ class WikiTests(unittest.TestCase):
         index.write_text(index.read_text(encoding="utf-8") + "原始资料未提供摘要。", encoding="utf-8")
         self.assertIn("index_placeholder", self.codes())
 
+    def test_index_too_large(self):
+        sub = self.root / "04 wiki/indexes/sources-分类.md"
+        sub.parent.mkdir()
+        sub.write_text('---\ntype: wiki_index\nlast_updated: 2026-09-07\n---\n' + "填充" * module.INDEX_MAX_BYTES, encoding="utf-8")
+        index = self.root / "04 wiki/index.md"
+        index.write_text(index.read_text(encoding="utf-8") + "[[indexes/sources-分类]]\n", encoding="utf-8")
+        self.assertIn("index_too_large", self.codes())
+
+    def test_index_missing_and_duplicate_warnings(self):
+        index = self.root / "04 wiki/index.md"
+        index.write_text('---\ntype: wiki_index\nlast_updated: 2026-09-07\n---\n- [[sources/中文 摘要]]\n- [[indexes/sources-分类]]\n', encoding="utf-8")
+        sub = self.root / "04 wiki/indexes/sources-分类.md"
+        sub.parent.mkdir()
+        sub.write_text('---\ntype: wiki_index\nlast_updated: 2026-09-07\n---\n- [[sources/中文 摘要]]\n', encoding="utf-8")
+        warnings = {x["code"] for x in self.audit()["warnings"]}
+        self.assertIn("index_duplicate", warnings)
+        sub.write_text('---\ntype: wiki_index\nlast_updated: 2026-09-07\n---\n[[index]]\n', encoding="utf-8")
+        index.write_text('---\ntype: wiki_index\nlast_updated: 2026-09-07\n---\n- [[indexes/sources-分类]]\n', encoding="utf-8")
+        warnings = {x["code"] for x in self.audit()["warnings"]}
+        self.assertIn("index_missing", warnings)
+
     def test_stale_date(self):
         self.summary.write_text(self.good.replace("2026-09-07", "2025-01-01"), encoding="utf-8")
         self.assertIn("stale", {x["code"] for x in self.audit()["warnings"]})

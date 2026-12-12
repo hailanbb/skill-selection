@@ -27,10 +27,11 @@ skill-selection/
     │   ├── references/         # 收录规范与数据契约
     │   └── scripts/            # 索引生成与源码摘要校验
     ├── obsidian-整理/           # Obsidian 笔记库智能整理与自动归档技能
-    │   ├── SKILL.md            # AI Agent 整理加工核心指令
-    │   ├── README.md           # 首次运行引导、分层工作流说明
-    │   └── references/
-    │       └── obsidian_note_categories_template.md # 默认分类体系模板
+    │   ├── SKILL.md            # AI Agent 三阶段核心指令与安全门禁
+    │   ├── README.md           # 首次运行引导、三层工作流与质量门禁说明
+    │   ├── references/         # 分类模板、Wiki 首页模板与主笔记合并规范
+    │   ├── scripts/            # 笔记校验、Wiki 门禁巡检与分层索引重排脚本
+    │   └── tests/              # 中文多行 YAML、覆盖度与索引分片回归测试
     ├── 链接转存obs/             # 智能技术网页归档技能
     │   ├── SKILL.md            # AI Agent 指令手册与净化规则说明
     │   ├── README.md           # 本技能详细安装配置与可选 mcp 引导手册
@@ -90,7 +91,7 @@ skill-selection/
 | :--- | :--- | :--- | :--- |
 | **八达通详单** | 按交通费用补贴或指定边界原像素裁剪截图，排除正数交易后生成居中、可筛选且不冻结表头的 Excel，保留原图并核对金额。 | 八达通消费记录截图裁剪、详单转 Excel。 | [👉 安装与使用指南](skills/octopus-statement/README.md) |
 | **Task Memory To Obsdian** | 首次询问并记住 Obsidian 归档路径，后续智能全自动提炼任务上下文、决策、Prompt、代码与避坑经验，完成分类、查重、新增保存及验证；支持通用 Agent 和只读恢复，不改已有笔记。 | 帮我归档到obsdian；恢复任务上下文、查找历史经验。 | [👉 详细配置与使用指南](skills/task-memory-to-obsdian/README.md) |
-| **obsidian-整理** | 基于 AI 语义深度解析自动提取 Obsidian 笔记 Frontmatter 元数据，根据自定义分类规范自动对笔记进行一级和二级归档，保留原件备份，支持不符合分类标准之文件的拦截与提示。 | 整理笔记、整理收件箱、归档 Obsidian 笔记或进行分类整理。 | [👉 详细配置与使用指南](skills/obsidian-整理/README.md) |
+| **obsidian-整理** | AI 驱动的 Obsidian 笔记归档、知识主笔记编译与健康巡检全流程技能：整理前以 Git 快照兜底（停用单独备份目录），校验通过后归档并清理收件箱原件；支持同对象知识融合、分层索引重排（单索引 ≤ 40 KB）与确定性门禁校验。 | 整理笔记、整理收件箱、整理知识库、提炼笔记、检查知识库。 | [👉 详细配置与使用指南](skills/obsidian-整理/README.md) |
 | **链接转存obs** | 智能网页直抓、图片本地化防失效、广告/软文深度语义净化、自动中文归类到待阅收件箱，并自动同步 enquire-mcp 检索缓存。 | 提供 URL 链接并要求转存到 Obsidian 库。 | [👉 详细配置与使用指南](skills/链接转存obs/README.md) |
 | **抖音/小红书转笔记** | 一个技能识别抖音单条视频与小红书图文、LIVE、视频链接，提炼为带本地真实图片的 Obsidian Markdown 学习笔记；共用首次路径配置，按平台与来源去重，完成或失败后安全清理视频、音频、转写和候选帧。不采集主页或收藏夹。 | 抖音或小红书转图文笔记、短视频知识提炼、单条链接保存到 Obsidian。 | [👉 详细配置与使用指南](skills/douyin-xiaohongshu-obsidian-note/README.md) |
 | **neat-freak** | 自动进行会话收尾整理与脑区物理清理。审计 Windows 路径 clicklinks 规范、WPS 表格排版及 Web UI 设计美学，防止文档规则与代码发生漂移。 | 会话结束收尾、要求同步文档、整理项目、或进行规范审计体检。 | [👉 详细配置与使用指南](skills/neat-freak/README.md) |
@@ -134,7 +135,7 @@ skill-selection/
 
 ## Obsidian 整理技能更新
 
-`obsidian-整理` 现采用安全的两阶段处理：先输出待处理清单与拟移动路径，只有在用户明确确认后才会写入。加工版先写入同目录临时文件，并通过 UTF-8、YAML、字段、别名和正文完整性校验后才提交；原文仅在加工版确认可读取后移动。
+`obsidian-整理` 现采用安全的两阶段确认与 Git 快照单点归档流程：先输出待处理清单与原件快照清理方案，仅在用户明确确认后写入。整理前先为收件箱原件建立或确认 Git 快照（不再创建或移入 `03 已整理` 等单独备份目录）；加工版先写入同目录临时文件，通过 UTF-8、YAML、必填字段、别名和正文完整性校验后原子提交，确认加工版可读取且原件已有 Git 快照后才清理收件箱原件。
 
 Wiki 首页使用原生 Obsidian Markdown 工作台：展示可追溯的资产统计、工作台入口、最近动态与健康状态；不依赖 CSS、主题或第三方插件，缺失数据会明确显示而不会编造。
 

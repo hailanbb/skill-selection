@@ -34,6 +34,10 @@ def mapping(loader, node, deep=False):
 
 UniqueLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, mapping)
 
+# Single-read budget for any index file (index.md and indexes/*.md); see split_index.py.
+INDEX_MAX_BYTES = 40 * 1024
+INDEXED_KINDS = ("concepts", "entities", "insights", "sources")
+
 
 def read_note(path):
     text = path.read_text(encoding="utf-8-sig")
@@ -273,6 +277,29 @@ def audit(vault, wiki="04 wiki", archive="06 已归档", today=None):
     for page in pages:
         if page.parent != w and inbound[page] == 0:
             issue(page, "orphan")
+    index_files = [p for p in pages if p == w / "index.md" or p.parent == w / "indexes"]
+    listed = Counter(); entry_files = Counter()
+    for idx in index_files:
+        size = idx.stat().st_size
+        if size > INDEX_MAX_BYTES:
+            issue(idx, "index_too_large", f"{size} > {INDEX_MAX_BYTES}")
+        body = parsed.get(idx, (None, ""))[1]
+        for target in {p for t in links(body) for p in resolve(t, idx)}:
+            listed[target] += 1
+        owned = set()
+        for m in re.finditer(r"(?m)^\s*-\s*\[\[([^\]\n]+)\]\]", body):
+            hits = resolve(m.group(1).split("|", 1)[0].split("#", 1)[0].strip(), idx)
+            if len(hits) == 1:
+                owned.add(hits[0])
+        for target in owned:
+            entry_files[target] += 1
+    if index_files:
+        for page in pages:
+            if page.parent.parent == w and page.parent.name in INDEXED_KINDS:
+                if listed[page] == 0:
+                    warnings.append({"path": page.relative_to(vault).as_posix(), "code": "index_missing"})
+                elif entry_files[page] > 1:
+                    warnings.append({"path": page.relative_to(vault).as_posix(), "code": "index_duplicate"})
     home = w / "_home.md"
     if home.is_file():
         home_text = home.read_text(encoding="utf-8-sig")
