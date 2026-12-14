@@ -1,0 +1,14 @@
+{
+  "name": "file-explorer-card",
+  "displayName": "文件直达卡片",
+  "version": "1.0.0",
+  "description": "在对话中内嵌交互式文件直达卡片，支持左键一键点击与鼠标右键菜单，毫秒级在 Windows 资源管理器中打开文件所在目录并高亮选中文件、用系统默认程序直接打开文件或复制完整路径。",
+  "logo": "assets/logo.svg",
+  "homepage": "https://github.com/hailanbb/skill-selection/tree/master/agent-configs/antigravity/file-explorer-card",
+  "repository": "https://github.com/hailanbb/skill-selection",
+  "suggestedPrompts": [
+    "为当前目录刚生成的报告显示文件直达卡片",
+    "把本次生成的 Excel 和 HTML 文件做成快捷打开卡片",
+    "显示最近生成的交付文件快捷卡片"
+  ]
+}

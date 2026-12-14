@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="folderGrad" x1="16" y1="24" x2="112" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E65C8"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+  </defs>
+  <path d="M18 34C18 28.4772 22.4772 24 28 24H51.1716C53.8237 24 56.3673 25.0536 58.2426 26.9289L64.3137 33H100C105.523 33 110 37.4772 110 43V94C110 99.5228 105.523 104 100 104H28C22.4772 104 18 99.5228 18 94V34Z" fill="url(#folderGrad)"/>
+  <rect x="28" y="42" width="72" height="12" rx="4" fill="#FFFFFF" fill-opacity="0.24"/>
+  <circle cx="84" cy="78" r="20" fill="#081F40" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M77 85L91 71M91 71H79M91 71V83" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

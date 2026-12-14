@@ -11,6 +11,9 @@ skill-selection/
 ├── README.md                   # 个人开发总索引（本文件）
 ├── .gitignore
 ├── agent-configs/              # Agent 配置与行为规范（独立于 Skills）
+│   ├── antigravity/            # Google Antigravity 专用
+│   │   ├── README.md           # Antigravity 配置与插件分类索引
+│   │   └── file-explorer-card/ # 对话内嵌文件直达卡片插件（MCP App + 交付规则）v1.0.0
 │   └── codex/                  # OpenAI Codex 专用
 │       ├── AGENTS.md           # 全局个人行为规范 v1.2
 │       ├── README.md           # 安装、适用范围、验证与回滚说明
@@ -80,8 +83,9 @@ skill-selection/
 | :--- | :--- | :--- | :--- |
 | **Codex 全局 AGENTS.md · v1.2** | **OpenAI Codex 专用** | 中文协作、自主执行、批准边界、任务完成与 Windows/Unicode 可靠性规范。 | [规则文件](agent-configs/codex/AGENTS.md) · [安装与使用说明](agent-configs/codex/README.md) |
 | **Codex 全局省额度开关 · v1.1** | **OpenAI Codex 专用 Skill** | 开启 Astra/medium + Luna/medium 按需调度；关闭恢复原配置，保留其他改动。 | [安装与开关说明](agent-configs/codex/codex-quota-mode/README.md) · [技能指令](agent-configs/codex/codex-quota-mode/SKILL.md) |
+| **文件直达卡片插件 (`file-explorer-card`) · v1.0.0** | **Google Antigravity 专用 Plugin** | 交付本地文件时在对话内嵌交互卡片，支持左键一键点击与鼠标右键菜单：在资源管理器中打开目录并高亮选中文件、系统默认程序直开、侧栏预览与复制路径（零 Token 消耗）。 | [安装与使用说明](agent-configs/antigravity/file-explorer-card/README.md) · [版本记录](agent-configs/antigravity/file-explorer-card/CHANGELOG.md) · [交付规则](agent-configs/antigravity/file-explorer-card/rules/AGENTS.md) |
 
-这是个人配置模板，不是官方预设；其他 Agent 需要单独适配。Codex 安装请使用上方专用说明，不沿用下面的技能拷贝路径。
+这是个人配置与插件模板，不是官方预设；其他 Agent 需要单独适配。Codex 配置与 Antigravity 插件请按上方各自的专用说明安装，不沿用下面的技能拷贝路径。
 
 ---
 
@@ -122,7 +126,7 @@ skill-selection/
 
 ## ⚙️ 技能安装与使用说明
 
-以下仅适用于 Skills；Codex 全局规则请查看 [Codex 专用安装说明](agent-configs/codex/README.md)。
+以下仅适用于 Skills；Codex 全局规则与 Antigravity 专用插件请查看上方「Agent 配置与行为规范」中的对应说明。
 
 1. **技能拷贝**：
    从本仓库的 `skills/` 目录下将您需要的技能文件夹，复制到您 AI 客户端的全局配置目录中：

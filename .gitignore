@@ -21,3 +21,6 @@ __pycache__/
 # OS metadata
 .DS_Store
 Thumbs.db
+
+# Node development dependencies (prebuilt dist/ is tracked)
+node_modules/
